@@ -3,17 +3,29 @@
 Companion repository for the paper *"Solid-particle stratospheric aerosol
 injection: a 2-D modeling exploration of the design space"* (Lederer et al.,
 submitted to *Atmospheric Chemistry and Physics*, 2026). This umbrella
-repository is the entry point for reproducing the paper's results: it hosts
-the paper-specific driver scripts and per-figure data + rendering code, and
-links out to the simulation libraries and input-data engine in the component
-repositories.
+repository links the paper, its figure materials, and the public simulation
+libraries and input-data engine. The component repositories provide the
+machinery for related transport and radiation experiments; figure materials
+and driver protocols are versioned separately from those libraries.
 
 ## Status
 
-**`v0.2.x`.** All five component repositories are public, the input-data
-deposit is published on Zenodo, and the SARF + 2-D transport pipelines in
-`scripts/` run end-to-end against the public chain with no credentials. The
-`v1.0` release will be tagged to match the paper's version of record.
+This package accompanies the submitted third revision. It contains the digested data behind 34
+submitted figures, plus the Table S1 values. Figure numbering follows that submission. Older packages remain
+available through Git history and immutable release tags; `v1.0` is reserved
+for paper acceptance.
+
+| Public component | Version |
+|---|---|
+| Climate runner | [`v0.2.2`](https://github.com/stardust-initiative/stardust-climate/tree/v0.2.2) |
+| climlab extension | [`v0.2.1`](https://github.com/stardust-initiative/climlab-stardust-extension/tree/v0.2.1) |
+| RRTMG bindings | [`v0.5.1`](https://github.com/stardust-initiative/climlab-rrtmg_stardust/tree/v0.5.1) |
+| Convection bindings | [`v0.3.0`](https://github.com/stardust-initiative/climlab-sbm-convection_stardust/tree/v0.3.0) |
+| Input-data engine | [`v0.2.1`](https://github.com/stardust-initiative/stardust-2d-inputs/tree/v0.2.1) |
+| Input dataset | [`v0.3.0`, DOI 10.5281/zenodo.24318521](https://doi.org/10.5281/zenodo.24318521) |
+
+Software and dataset versions are distinct: input-engine `v0.2.1` selects
+input-dataset `v0.3.0`.
 
 ## Paper
 
@@ -32,19 +44,12 @@ Author affiliations:
 
 ## Repository layout
 
-```
-.
-├── scripts/
-│   ├── build_sarf_ref.py         build the SARF reference state
-│   ├── preprocess_profiles.py    transport runs → SARF-ready profiles
-│   ├── run_sarf_case.py          compute SARF for one preprocessed case
-│   ├── run_sarf_sweep.py         parallel SARF sweep over a manifest
-│   └── run_transport.py          2-D aerosol-transport runner
-├── figures/                      per-figure data + plot.py (17 figures)
-│   └── README.md                 figure → folder → label → data-source map
-├── README.md / CITATION.cff / LICENSE / CHANGELOG.md / …
-└── component repositories (separate GitHub repos under stardust-initiative):
-```
+- [`figures/data/`](figures/data/): digested figure and Table S1 values.
+- [`figures/manifest.json`](figures/manifest.json): figure-to-data mapping,
+  submitted PDF pages, field dimensions and checksums.
+- [`figures/README.md`](figures/README.md): data definitions and provenance.
+- `scripts/`: historical model drivers; current generic examples are provided
+  by the public runner linked below.
 
 | Component | Role |
 |---|---|
@@ -54,117 +59,52 @@ Author affiliations:
 | [`climlab-sbm-convection_stardust`](https://github.com/stardust-initiative/climlab-sbm-convection_stardust) | Stardust fork of the Simplified Betts–Miller convection scheme, with the explicit surface-pressure variant (`betts_miller_pstar`) needed for the 2-D model's non-uniform pressure grid. |
 | [`stardust-2d-inputs`](https://github.com/stardust-initiative/stardust-2d-inputs) | Input-data engine — lean runtime loader + provenance registry, Zenodo-backed for the public release set. |
 
-## Reproducing the paper's results
+## Using the current public model
 
-The pipeline runs in a fresh conda environment with no credentials. Every
-Stardust-modified dependency is pinned by version tag in the runner's
-`pyproject.toml`, so a single `pip install` resolves the whole chain.
-
-### 1. Set up the environment
+The public runner pins the component versions above. Install in a fresh
+conda environment, with a Fortran compiler available for the RRTMG and
+convection bindings:
 
 ```bash
 conda create -n stardust_env python=3.11 -y
 conda activate stardust_env
 conda install -c conda-forge climlab compilers meson meson-python -y
-pip install git+https://github.com/stardust-initiative/stardust-climate.git@v0.1.2
+pip install git+https://github.com/stardust-initiative/stardust-climate.git@v0.2.2
+python -m examples.climatic_response_annual_avg --help
 ```
 
-The Stardust forks of `climlab-rrtmg` and `climlab-sbm-convection` are
-compiled from source during `pip install`; that's why the conda environment
-includes a compiler toolchain. The `stardust-2d-inputs` engine is pulled in
-transitively and ships with a built-in default config — the loader fetches
-input data from the Zenodo deposit
-([10.5281/zenodo.20271742](https://doi.org/10.5281/zenodo.20271742)) on
-demand, content-addressed and SHA-256-verified.
+The input engine downloads the versioned Zenodo files on demand and verifies
+their SHA-256 hashes. No private credentials are required. See the
+[runner's versioned usage guide](https://github.com/stardust-initiative/stardust-climate/blob/v0.2.2/README.md#running-simulations)
+for reference-state and idealized aerosol-layer examples. These examples
+illustrate the model machinery; they are not a specification of every
+manuscript scenario or a promise of bit-for-bit reproduction.
 
-### 2. Build the SARF reference state
+## Figure data
+
+The [figure-data guide](figures/README.md) accounts for all 34 submitted
+main, appendix and supplementary figures. The package supplies digested values
+for independent plotting and analysis; it does not prescribe exact typography,
+layout or a bit-for-bit simulation workflow. No model or rendering environment
+is required to download the data. A standard-library integrity check is available:
 
 ```bash
-cd scripts/
-python build_sarf_ref.py --grid-npz <a-transport-run.npz> --out-dir sarf-ref/
+python figures/check_data.py
 ```
 
-The reference is an ERA5-pinned, transport-free radiative-convective column
-model integrated to a radiative fixed point on the lat/lev grid extracted
-from a 2-D transport run. See `--help` for the spin-up knobs.
-
-### 3. Run the 2-D aerosol-transport simulation(s)
-
-```bash
-python run_transport.py \
-    --injection-geometry symmetric --inject-lat 30 \
-    --months 60 \
-    --output transport_run.npz
-```
-
-This is the offline 2-D aerosol-transport calculation (residual circulation
-+ eddy diffusion + sedimentation + coagulation across size bins). For
-paper-scale runs use `--months 60` or longer; the default is a short proof
-configuration.
-
-### 4. Preprocess transport profiles for SARF
-
-```bash
-python preprocess_profiles.py --mode annual --input-root <dir-of-transport-runs>
-```
-
-Reduces the per-injection-point transport `.npz` outputs into the flat
-per-bin mass-mixing-ratio NetCDFs that the SARF driver consumes.
-
-### 5. Compute SARF — one case or a parallel sweep
-
-One case:
-
-```bash
-python run_sarf_case.py \
-    --preprocessed-nc <file.nc> \
-    --ref-nc sarf-ref/model_ref_era5ref_minimal_notransp.nc \
-    --out-nc result.nc
-```
-
-Parallel sweep over a preprocessed-profile manifest:
-
-```bash
-python run_sarf_sweep.py --pre-root <preprocessed-tree> --ref-dir sarf-ref/
-```
-
-### 6. Regenerate the figures
-
-```bash
-cd figures/figNN_<name>
-python plot.py
-```
-
-Every script-regenerable manuscript figure is in its own folder under
-`figures/`, with the data it plots (`data.nc` or local `*.npz`) and a small
-`plot.py` that reads only that local data. See
-[`figures/README.md`](figures/README.md) for the full figure ↔ folder map.
-
-## Scope of what's reproducible from this repository
-
-This repository hosts the **paper-specific driver scripts and per-figure
-data**. Some figures cannot be reproduced from a small data file:
-
-- The schematic of the modelling scheme (paper Fig 1, panel a — the diagram)
-  is produced from a slide deck; only the validation-AoA half of Fig 1 is
-  script-regenerable and ships in `figures/fig01_validation_aoa/`.
-
-What is reproducible end-to-end from this repository:
-
-- The 2-D aerosol-transport simulations underlying §§2–3.
-- The SARF computations underlying §§4–5.
-- Every machine-generated figure in the paper (main text and appendix), from
-  the cached per-figure `data.nc` via the local `plot.py`.
+Historical drivers remain under `scripts/`. For current model examples use the
+public runner linked above. Earlier figure materials and instructions remain
+available in the [v0.2.0 release](https://github.com/stardust-initiative/solid-sai-2d-paper/tree/v0.2.0).
 
 ## Data availability
 
 The reference atmospheric state files (ERA5-derived zonal-mean climatologies),
 the 2-D transport drivers (TEM-decomposed residual circulation + eddy
-diffusivity + tropopause climatology), and the RRTMG-banded aerosol
+diffusivity, isentropic-derived diffusivity and tropopause climatology), and the RRTMG-banded aerosol
 optical-property tables ship via the public **Zenodo deposit**:
 
-> **Stardust climate-model input database, v0.1.0.**
-> DOI: [`10.5281/zenodo.20271742`](https://doi.org/10.5281/zenodo.20271742)
+> **Stardust climate-model input database, v0.3.0.**
+> DOI: [`10.5281/zenodo.24318521`](https://doi.org/10.5281/zenodo.24318521)
 > (concept DOI: [`10.5281/zenodo.20271741`](https://doi.org/10.5281/zenodo.20271741))
 
 The deposit's README + `deposit_manifest.json` list every file with its

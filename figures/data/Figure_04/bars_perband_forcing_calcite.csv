@@ -1,0 +1,25 @@
+# Data for figure rrtmg_vs_lbl_bars.png: aerosol LW forcing per RRTMG band.
+# 10 Tg calcite, 18-22 km, single representative column, absorption-only.
+# forcing = -(band-integrated delta-OLR), W/m2; positive = warming.
+# band bounds = RRTMG_LW wavenum1/wavenum2 (cm-1).
+# TOTAL forcing: LBL=0.1030  RRTMG=0.1166 W/m2.
+# clean-sky OLR: RRTMG=251.31 W/m2 (LBL 250.69).
+# scattering bound: forcing-weighted <w0>=5.953e-03 -> <6.133e-04 W/m2 (<0.60% of forcing).
+# LBL = LBLRTM v12.17 line-by-line; RRTMG = climlab-rrtmg_stardust v0.5.0 (16-band).
+band,wavenumber_lo_cm-1,wavenumber_hi_cm-1,forcing_LBL_Wm2,forcing_RRTMG_Wm2
+1,10,350,0.0128616,0.00510297
+2,350,500,0.0166642,0.032459
+3,500,630,0.00100853,0.000900737
+4,630,700,-7.57078e-06,-1.48751e-06
+5,700,820,0.00167271,0.00400015
+6,820,980,0.0424029,0.0300986
+7,980,1080,0.000345118,0.000310454
+8,1080,1180,0.000654217,0.000591685
+9,1180,1390,0.00188315,0.00259933
+10,1390,1480,0.0249277,0.0399348
+11,1480,1800,0.000550824,0.000580828
+12,1800,2080,4.43407e-05,5.49609e-05
+13,2080,2250,1.0503e-05,9.81384e-06
+14,2250,2380,1.03757e-08,-0
+15,2380,2600,2.79972e-06,2.87579e-06
+16,2600,3250,1.59792e-06,1.28909e-06
