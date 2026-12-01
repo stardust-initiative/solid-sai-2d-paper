@@ -15,6 +15,8 @@ adheres to [Semantic Versioning](https://semver.org/), interpreted as:
 
 ## [Unreleased]
 
+## [v0.3.0] — 2026-12-01
+
 ### Added
 
 - Digested data for 34 submitted-revision-3 figures and Table S1, with
