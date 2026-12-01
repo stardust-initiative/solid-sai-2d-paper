@@ -7,8 +7,8 @@ title: >-
   Solid-particle stratospheric aerosol injection — a 2-D modeling exploration
   of the design space (companion code and data)
 type: software
-version: 0.2.0
-date-released: 2026-05-24
+version: 0.3.0
+date-released: 2026-12-01
 authors:
   - family-names: Lederer
     given-names: Yoav
