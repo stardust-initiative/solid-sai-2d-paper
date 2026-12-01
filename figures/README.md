@@ -1,109 +1,78 @@
-# `figures/` — figure data + rendering scripts
+# Digested figure data — submitted revision 3
 
-For every machine-generated figure in the paper, this directory holds:
+This folder provides the numerical series, maps and table values behind the
+submitted figures. It is a figure-data release, not an exact rendering or
+simulation-reproduction package. It does not contain manuscript artwork, raw
+campaign archives, upstream monthly inputs, or plotting/reconstruction machinery.
 
-- the **data** that figure plots (`data.nc`, `*.npz`, or a small `data/` subdir), and
-- the **rendering script** (`plot.py`) that turns it into the panel in the paper.
+`manifest.json` maps all 34 figures to their data and submitted PDF pages,
+records the submitted PDF hashes, and includes data-file checksums and array
+shapes/NetCDF dimensions. `data/Table_S1.csv` contains the digested Table S1 values.
+No manuscript text or figures have been changed by this packaging step.
 
-The rendered figures themselves (`.pdf` / `.png`) are not redistributed here —
-they're in the paper. The upstream production code that *generated* the
-data files lives in this repository's `scripts/`, in the component repos
-([`stardust-climate`](https://github.com/stardust-initiative/stardust-climate),
-[`climlab-stardust-extension`](https://github.com/stardust-initiative/climlab-stardust-extension),
-[`stardust-2d-inputs`](https://github.com/stardust-initiative/stardust-2d-inputs)),
-and in the Zenodo deposit
-([`10.5281/zenodo.20271742`](https://doi.org/10.5281/zenodo.20271742)).
+CSV headers and NetCDF coordinates/attributes define fields and units. NPZ files
+contain named NumPy arrays (read with `numpy.load(..., allow_pickle=False)`).
+Injection pressures are in hPa, latitude in degrees north, forcing in W m-2,
+residence time in years, and particle diameter in micrometres unless the field
+name states otherwise. Efficiency epsilon is signed net SARF per Tg/year;
+heating cost eta is temperature change per cooling magnitude. NaNs/missing
+entries remain missing. Arrays are not filled or cosmetically smoothed here.
+The forcing products retain their submitted paired aerosol-minus-zero convention
+where applicable; daily IRF benchmark and LBLRTM validation data are distinct.
 
-## Layout
+The data selections follow the submitted figure scripts. Seasonal averages and
+plotted diagnostic combinations have already been performed. Internal baseline
+comparisons, unplotted kernel/configuration data and verification-only fields
+are omitted. Monthly series are retained only where they are themselves plotted
+(e.g. burden convergence).
 
-Folder numbering matches the paper's figure numbering one-to-one (main text
-**Figs 1–13**, appendix **Figs A1–A4**):
+B2 observed fractions are recovered from the submitted image, with digitisation
+uncertainty; they are not original IRIS spectra. B3 curves are digested from the
+recovered original Mie cache. Figure 1 supplies the model/Lagranto curves; its
+literature background is Figure 10 of Garny et al. (2024), identified in the
+manuscript, rather than a bundled copy of that paper.
 
-```
-figures/
-├── README.md                                ← this file
-├── _style.py                                ← shared matplotlib style + cmaps
-├── fig01_validation_aoa/                    ← Fig 1
-├── fig02_weisenstein/                       ← Fig 2
-├── fig03_compare_to_modtran/                ← Fig 3
-├── fig04_burden_ratio_summary/              ← Fig 4
-├── fig05_three_examples_lag_vs_2D/          ← Fig 5
-├── fig06_lifetime_05_coag_nocoag_deff/      ← Fig 6
-├── fig07_ratio_Df16_Df30_lifetime/          ← Fig 7
-├── fig08_ratio_03_07_lifetime_and_deff_coag/← Fig 8
-├── fig09_swlw_split/                        ← Fig 9
-├── fig10_silica_d0_optimum/                 ← Fig 10
-├── fig11_heating_silica05_sym/              ← Fig 11
-├── fig12_heating_silica05_seasonal/         ← Fig 12
-├── fig13_meridional_sarf_sym_vs_seasonal/   ← Fig 13
-├── figA1_kphiphi_gsfc_vs_era5/              ← Fig A1
-├── figA2_seasonal_psi_res_tem/              ← Fig A2
-├── figA3_material_panels/                   ← Fig A3
-└── figA4_morphology_gallery/                ← Fig A4
-```
-
-A few figures in the paper are intentionally *not* here because they're not
-script-regenerable from a small data file:
-
-- The **Fig 1 schematic** (`figure1_diagram.png`) — produced from a slide
-  deck; no `data.nc` to extract. The validation panel that the script
-  composites alongside it is in `fig01_validation_aoa/`.
-
-## How to regenerate a figure
+Optional integrity check (Python standard library only):
 
 ```bash
-cd figures/figNN_<name>
-python plot.py
+python figures/check_data.py
 ```
 
-`plot.py` is fast (seconds) and reads only its local data file(s). It
-expects `_style.py` to be one directory up and adds that to `sys.path`
-itself — no installation needed.
+## Figure/data map
 
-### Dependencies for the plotting scripts
-
-The standard scientific-Python stack:
-
-```bash
-pip install numpy matplotlib xarray
-```
-
-A few figures need extras and document them in their own folder (e.g.
-`fig03_compare_to_modtran/requirements.txt`).
-
-## Per-figure catalog
-
-| Paper Fig | Folder | LaTeX label | Production data source |
+| Figure | PDF page (1-based) | Data | Definition / selection |
 |---|---|---|---|
-| **Fig 1** | `fig01_validation_aoa` | `fig:validation_aoa` | Stardust 2-D transport AoA vs Chabrillat 2018 Fig 5.27 a/b + Lagranto reference (npz + CSV inputs; bespoke composer script) |
-| **Fig 2** | `fig02_weisenstein` | `fig:weisenstein_comparison` | Stardust coagulation model + Weisenstein 2015 Fig 4c |
-| **Fig 3** | `fig03_compare_to_modtran` | `fig:compare_to_modtran` | climlab + MODTRAN day-091 SW radiative-forcing comparison (silica) |
-| **Fig 4** | `fig04_burden_ratio_summary` | `fig:base_fn_burden_ratio` | `results/compare_real2010/` Lagranto-vs-2D burden-ratio scatter |
-| **Fig 5** | `fig05_three_examples_lag_vs_2D` | `fig:base_fn_examples` | `compare_runs_seasonal_for_paper.nc`, 2010 tropopause |
-| **Fig 6** | `fig06_lifetime_05_coag_nocoag_deff` | `fig:lifetime_coag_nocoag_deff` | Silica d₀=0.5 µm transport runs + tropopause climatology (2008–2017) |
-| **Fig 7** | `fig07_ratio_Df16_Df30_lifetime` | `fig:ratio_Df16_Df30_lifetime` | Silica coag runs at fractal dimensions Df=1.6 vs 3.0 |
-| **Fig 8** | `fig08_ratio_03_07_lifetime_and_deff_coag` | `fig:ratio_03_07_lifetime_coag` | Silica d₀=0.3 vs 0.7 µm coag runs |
-| **Fig 9** | `fig09_swlw_split` | `fig:swlw_split` | Seasonally-aggregated SARF — SW/LW split per material/size |
-| **Fig 10** | `fig10_silica_d0_optimum` | `fig:silica_d0_optimum` | Yearly-aggregated SARF — silica d₀ optimum (nocoag vs coag) |
-| **Fig 11** | `fig11_heating_silica05_sym` | `fig:heating_materials` | SARF maps — silica d₀=0.5 µm symmetric injection |
-| **Fig 12** | `fig12_heating_silica05_seasonal` | `fig:lifetime_seasonal_ratio` | SARF maps — silica d₀=0.5 µm seasonal injection |
-| **Fig 13** | `fig13_meridional_sarf_sym_vs_seasonal` | `fig:meridional_sarf_profiles` | Meridional SARF profiles — symmetric vs seasonal injection |
-| **Fig A1** | `figA1_kphiphi_gsfc_vs_era5` | `fig:seasonal_Dphiphi` | GSFC-derived vs ERA5-derived horizontal-diffusivity Kφφ |
-| **Fig A2** | `figA2_seasonal_psi_res_tem` | `fig:seasonal_Psi_resTEM` | TEM residual stream function Ψ_res,TEM — seasonal climatology |
-| **Fig A3** | `figA3_material_panels` | `fig:mie_compare_dsweep` | Mie scattering, d₀=0.5 µm, silica + calcite |
-| **Fig A4** | `figA4_morphology_gallery` | `fig:dda_all_morphologies` | Mie morphology gallery at R=250 nm (silica) |
-
-## Conventions in the data files
-
-- **`data.nc`** carries only the points the figure plots — typically tens of
-  kilobytes per figure. Variable names mirror the figure's legend
-  (`mass_1tg_model`, `eps`, `eta_heating`, `ratio_lifetime`, …); coordinate
-  names mirror the physical axes (`inj_lat`, `inj_pres`, `lat`, `pres`, …).
-- Each variable carries a human-readable `description` attribute and a
-  `units` attribute where physically meaningful.
-- Datasets carry `title`, `figure_label` (mirroring the LaTeX
-  `\label{fig:...}`), `section`, and `source_files` global attributes.
-- A handful of `figure_label` attrs are out of sync with the final
-  manuscript (drafted earlier in the project). The folder name and the
-  table above are the authoritative mapping; the LaTeX label column is the
-  paper's `\label{fig:...}`.
+| 01 | main_revised.pdf p. 6 | [curves.csv](data/Figure_01/curves.csv) | Age-of-air curves for the 2-D model and Lagranto. The comparison background is Figure 10 of Garny et al. (2024); the third-party paper/artwork is not bundled. |
+| 02 | main_revised.pdf p. 8 | [mass_fractions.json](data/Figure_02/mass_fractions.json) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| 03 | main_revised.pdf p. 10 | [forcing.csv](data/Figure_03/forcing.csv) | Daily SW IRF in W m-2; latitude in degrees north. Missing entries are retained. Figure 3: uniform-layer day 91. B1: tropical and symmetric transported cases, days 80 (MAM) and 172 (JJA). |
+| 04 | main_revised.pdf p. 11 | [bars_perband_forcing_silica.csv](data/Figure_04/bars_perband_forcing_silica.csv)<br>[bars_perband_forcing_calcite.csv](data/Figure_04/bars_perband_forcing_calcite.csv)<br>[profiles_heating_silica.csv](data/Figure_04/profiles_heating_silica.csv)<br>[profiles_heating_calcite.csv](data/Figure_04/profiles_heating_calcite.csv) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| 05 | main_revised.pdf p. 14 | [burden_ratio.nc](data/Figure_05/burden_ratio.nc) | Global burden ratio, simultaneous pressure-matched source / Lagranto; continuous 10 Tg/year, year-five mean. Only the plotted pressure-matched series is included. |
+| 06 | main_revised.pdf p. 15 | [data.nc](data/Figure_06/data.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| 07 | main_revised.pdf p. 16 | [Figure_7_tropopause.csv](data/Figure_07/Figure_7_tropopause.csv)<br>[Figure_7_values.csv](data/Figure_07/Figure_7_values.csv) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| 08 | main_revised.pdf p. 17 | [plotted_arrays.npz](data/Figure_08/plotted_arrays.npz) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| 09 | main_revised.pdf p. 18 | [ratios.npz](data/Figure_09/ratios.npz) | Net SARF ratio for 300/500 nm. ratio axes: case, injection pressure, injection latitude. tp_* describes the tropopause overlay. |
+| 10 | main_revised.pdf p. 19 | [ratios.npz](data/Figure_10/ratios.npz) | Seasonally alternating / continuous symmetric ratios. Array axes: rate, injection pressure, injection latitude; both cases have coagulation. |
+| 11 | main_revised.pdf p. 21 | [values.csv](data/Figure_11/values.csv) | Signed net forcing efficiency and raw tropical temperature-maximum heating cost; figure cooling-efficiency curves plot minus the signed efficiency. |
+| 12 | main_revised.pdf p. 22 | [paired_SW_LW_maps.npz](data/Figure_12/paired_SW_LW_maps.npz) | SW and LW SARF in W m-2; array axes: material (silica, calcite), injection pressure, latitude magnitude. 500 nm particles. Tropopause overlay is a hemisphere mean. |
+| 13 | main_revised.pdf p. 23 | [maps.npz](data/Figure_13/maps.npz) | Continuous symmetric coagulating 500 nm particles. Map axes: material, injection pressure, injection latitude. Epsilon: W m-2 per Tg yr-1; eta: K per W m-2. |
+| A1 | main_revised.pdf p. 32 | [seasonal_maps.nc](data/Figure_A1/seasonal_maps.nc) | Saved seasonal means on the native plotted grids; monthly reconstruction inputs omitted. Kyy is displayed in units of 1e5 m2/s; Kyp in m Pa/s; Kpp in Pa2/s. |
+| A2 | main_revised.pdf p. 32 | [seasonal_maps.nc](data/Figure_A2/seasonal_maps.nc) | Saved seasonal means on the native plotted grids; monthly reconstruction inputs omitted. Kyy is displayed in units of 1e5 m2/s; Kyp in m Pa/s; Kpp in Pa2/s. |
+| A3 | main_revised.pdf p. 33 | [seasonal_maps.nc](data/Figure_A3/seasonal_maps.nc) | Saved seasonal means on the native plotted grids; monthly reconstruction inputs omitted. Kyy is displayed in units of 1e5 m2/s; Kyp in m Pa/s; Kpp in Pa2/s. |
+| A4 | main_revised.pdf p. 34 | [seasonal_streamfunction.nc](data/Figure_A4/seasonal_streamfunction.nc) | Plotted seasonal TEM residual streamfunction (equal-month 2008–2017 climatology); exact poles remain masked, 10–100 hPa. No monthly input archive included. |
+| B1 | main_revised.pdf p. 39 | [forcing.csv](data/Figure_B1/forcing.csv)<br>[burden.csv](data/Figure_B1/burden.csv) | Daily SW IRF in W m-2; latitude in degrees north. Missing entries are retained. Figure 3: uniform-layer day 91. B1: tropical and symmetric transported cases, days 80 (MAM) and 172 (JJA). |
+| B2 | main_revised.pdf p. 40 | [bar_values.csv](data/Figure_B2/bar_values.csv) | Observed fractions digitised from the submitted figure (one-pixel uncertainty included); model fractions from the four-window Planck weighting. Not an original IRIS spectral archive. |
+| B3 | main_revised.pdf p. 42 | [curves.npz](data/Figure_B3/curves.npz) | Digested original Mie cache: backscatter/volume and absorption/volume in inverse micrometres, wavelength in micrometres, plus displayed spectral weighting functions. No Mie calculation or spectral coefficient cache is required. |
+| B4 | main_revised.pdf p. 46 | [aggregate_points.csv](data/Figure_B4/aggregate_points.csv)<br>[sphere_curves.csv](data/Figure_B4/sphere_curves.csv)<br>[monomer_markers.csv](data/Figure_B4/monomer_markers.csv) | B is backscatter/volume in inverse micrometres, D is effective aggregate diameter in nm. Sphere curves and 22-wavelength monomer markers are supplied as plotted values; resolution-check points are excluded. |
+| S1 | supplement.pdf p. 1 | [data.nc](data/Figure_S1/data.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S2 | supplement.pdf p. 3 | [mass_fractions.csv](data/Figure_S2/mass_fractions.csv) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S3 | supplement.pdf p. 4 | [figure_S3.nc](data/Figure_S3/figure_S3.nc)<br>[tropopause.nc](data/Figure_S3/tropopause.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S4 | supplement.pdf p. 5 | [forcing.nc](data/Figure_S4/forcing.nc)<br>[tropopause.nc](data/Figure_S4/tropopause.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S5 | supplement.pdf p. 6 | [heating_cost.nc](data/Figure_S5/heating_cost.nc)<br>[tropopause.nc](data/Figure_S5/tropopause.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S6 | supplement.pdf p. 7 | [curves.nc](data/Figure_S6/curves.nc) | Column-density means and envelopes use year 5 for climatological winds, years 4–10 for sequential winds. Burden time series are the plotted monthly curves. |
+| S7 | supplement.pdf p. 8 | [compare_sulfates_visioni23_figure_data.nc](data/Figure_S7/compare_sulfates_visioni23_figure_data.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S8 | supplement.pdf p. 9 | [curves.nc](data/Figure_S8/curves.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S9 | supplement.pdf p. 10 | [data.nc](data/Figure_S9/data.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S10 | supplement.pdf p. 11 | [data.nc](data/Figure_S10/data.nc) | Saved numerical figure data; coordinates and field names are retained from the plotted products. |
+| S11 | supplement.pdf p. 12 | [mass_fractions.csv](data/Figure_S11/mass_fractions.csv) | Final (365-day) mass fractions for the three schemes. Normalisation uses all nine bins; only the plotted bins N<=64 are supplied. Kernels, model configuration and integration histories are omitted. |
+| S12 | supplement.pdf p. 13 | [burden_curves.csv](data/Figure_S12/burden_curves.csv) | Monthly total-burden curves by physical scenario; internal job identifiers and convergence-audit summaries omitted. |
+| S13 | supplement.pdf p. 14 | [figure_S13_values.csv](data/Figure_S13/figure_S13_values.csv) | lat (degrees north), p (hPa), eta (heating cost), etac (tropopause-level heating cost); both costs in K per W m-2. The common tropopause overlay is in Figure 13 maps.npz. |

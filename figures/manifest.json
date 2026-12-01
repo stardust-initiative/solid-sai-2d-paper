@@ -1,0 +1,1074 @@
+{
+  "revision": "submitted rev3",
+  "submitted_pdf_sha256": {
+    "main_revised": "ee383acd397031b60039da3673e338fda477037d8c12d555186cae1cc5fe9be7",
+    "supplement": "7ca0679a746408527c812f1e230694e80f59c7fcb8b1c3ee9dbf2594b1843df4"
+  },
+  "figures": [
+    {
+      "figure": "01",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 6,
+      "files": [
+        "data/Figure_01/curves.csv"
+      ],
+      "notes": "Age-of-air curves for the 2-D model and Lagranto. The comparison background is Figure 10 of Garny et al. (2024); the third-party paper/artwork is not bundled."
+    },
+    {
+      "figure": "02",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 8,
+      "files": [
+        "data/Figure_02/mass_fractions.json"
+      ],
+      "notes": "Mass fractions versus number of monomers: ERA5/GSFC model axes and injection rates 1, 8 Tg/year are explicitly labelled in the JSON."
+    },
+    {
+      "figure": "03",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 10,
+      "files": [
+        "data/Figure_03/forcing.csv"
+      ],
+      "notes": "Daily SW IRF in W m-2; latitude in degrees north. Missing entries are retained. Figure 3: uniform-layer day 91. B1: tropical and symmetric transported cases, days 80 (MAM) and 172 (JJA)."
+    },
+    {
+      "figure": "04",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 11,
+      "files": [
+        "data/Figure_04/bars_perband_forcing_silica.csv",
+        "data/Figure_04/bars_perband_forcing_calcite.csv",
+        "data/Figure_04/profiles_heating_silica.csv",
+        "data/Figure_04/profiles_heating_calcite.csv"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "05",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 14,
+      "files": [
+        "data/Figure_05/burden_ratio.nc"
+      ],
+      "notes": "Global burden ratio, simultaneous pressure-matched source / Lagranto; continuous 10 Tg/year, year-five mean. Only the plotted pressure-matched series is included."
+    },
+    {
+      "figure": "06",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 15,
+      "files": [
+        "data/Figure_06/data.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "07",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 16,
+      "files": [
+        "data/Figure_07/Figure_7_tropopause.csv",
+        "data/Figure_07/Figure_7_values.csv"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "08",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 17,
+      "files": [
+        "data/Figure_08/plotted_arrays.npz"
+      ],
+      "notes": "Residence-time and aggregate-diameter ratios for 300/500 nm monomers. Map axes: injection pressure, injection latitude. tp_* is the tropopause overlay."
+    },
+    {
+      "figure": "09",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 18,
+      "files": [
+        "data/Figure_09/ratios.npz"
+      ],
+      "notes": "Net SARF ratio for 300/500 nm. ratio axes: case, injection pressure, injection latitude. tp_* describes the tropopause overlay."
+    },
+    {
+      "figure": "10",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 19,
+      "files": [
+        "data/Figure_10/ratios.npz"
+      ],
+      "notes": "Seasonally alternating / continuous symmetric ratios. Array axes: rate, injection pressure, injection latitude; both cases have coagulation."
+    },
+    {
+      "figure": "11",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 21,
+      "files": [
+        "data/Figure_11/values.csv"
+      ],
+      "notes": "Signed net forcing efficiency and raw tropical temperature-maximum heating cost; figure cooling-efficiency curves plot minus the signed efficiency."
+    },
+    {
+      "figure": "12",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 22,
+      "files": [
+        "data/Figure_12/paired_SW_LW_maps.npz"
+      ],
+      "notes": "SW and LW SARF in W m-2; array axes: material (silica, calcite), injection pressure, latitude magnitude. 500 nm particles. Tropopause overlay is a hemisphere mean."
+    },
+    {
+      "figure": "13",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 23,
+      "files": [
+        "data/Figure_13/maps.npz"
+      ],
+      "notes": "Continuous symmetric coagulating 500 nm particles. Map axes: material, injection pressure, injection latitude. Epsilon: W m-2 per Tg yr-1; eta: K per W m-2."
+    },
+    {
+      "figure": "A1",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 32,
+      "files": [
+        "data/Figure_A1/seasonal_maps.nc"
+      ],
+      "notes": "Saved seasonal means on the native plotted grids; monthly reconstruction inputs omitted. Kyy is displayed in units of 1e5 m2/s; Kyp in m Pa/s; Kpp in Pa2/s."
+    },
+    {
+      "figure": "A2",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 32,
+      "files": [
+        "data/Figure_A2/seasonal_maps.nc"
+      ],
+      "notes": "Saved seasonal means on the native plotted grids; monthly reconstruction inputs omitted. Kyy is displayed in units of 1e5 m2/s; Kyp in m Pa/s; Kpp in Pa2/s."
+    },
+    {
+      "figure": "A3",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 33,
+      "files": [
+        "data/Figure_A3/seasonal_maps.nc"
+      ],
+      "notes": "Saved seasonal means on the native plotted grids; monthly reconstruction inputs omitted. Kyy is displayed in units of 1e5 m2/s; Kyp in m Pa/s; Kpp in Pa2/s."
+    },
+    {
+      "figure": "A4",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 34,
+      "files": [
+        "data/Figure_A4/seasonal_streamfunction.nc"
+      ],
+      "notes": "Plotted seasonal TEM residual streamfunction (equal-month 2008\u20132017 climatology); exact poles remain masked, 10\u2013100 hPa. No monthly input archive included."
+    },
+    {
+      "figure": "B1",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 39,
+      "files": [
+        "data/Figure_B1/forcing.csv",
+        "data/Figure_B1/burden.csv"
+      ],
+      "notes": "Daily SW IRF in W m-2; latitude in degrees north. Missing entries are retained. Figure 3: uniform-layer day 91. B1: tropical and symmetric transported cases, days 80 (MAM) and 172 (JJA)."
+    },
+    {
+      "figure": "B2",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 40,
+      "files": [
+        "data/Figure_B2/bar_values.csv"
+      ],
+      "notes": "Observed fractions digitised from the submitted figure (one-pixel uncertainty included); model fractions from the four-window Planck weighting. Not an original IRIS spectral archive."
+    },
+    {
+      "figure": "B3",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 42,
+      "files": [
+        "data/Figure_B3/curves.npz"
+      ],
+      "notes": "Digested original Mie cache: backscatter/volume and absorption/volume in inverse micrometres, wavelength in micrometres, plus displayed spectral weighting functions. No Mie calculation or spectral coefficient cache is required."
+    },
+    {
+      "figure": "B4",
+      "submitted_pdf": "main_revised.pdf",
+      "pdf_page": 46,
+      "files": [
+        "data/Figure_B4/aggregate_points.csv",
+        "data/Figure_B4/sphere_curves.csv",
+        "data/Figure_B4/monomer_markers.csv"
+      ],
+      "notes": "B is backscatter/volume in inverse micrometres, D is effective aggregate diameter in nm. Sphere curves and 22-wavelength monomer markers are supplied as plotted values; resolution-check points are excluded."
+    },
+    {
+      "figure": "S1",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 1,
+      "files": [
+        "data/Figure_S1/data.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S2",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 3,
+      "files": [
+        "data/Figure_S2/mass_fractions.csv"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S3",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 4,
+      "files": [
+        "data/Figure_S3/figure_S3.nc",
+        "data/Figure_S3/tropopause.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S4",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 5,
+      "files": [
+        "data/Figure_S4/forcing.nc",
+        "data/Figure_S4/tropopause.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S5",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 6,
+      "files": [
+        "data/Figure_S5/heating_cost.nc",
+        "data/Figure_S5/tropopause.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S6",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 7,
+      "files": [
+        "data/Figure_S6/curves.nc"
+      ],
+      "notes": "Column-density means and envelopes use year 5 for climatological winds, years 4\u201310 for sequential winds. Burden time series are the plotted monthly curves."
+    },
+    {
+      "figure": "S7",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 8,
+      "files": [
+        "data/Figure_S7/compare_sulfates_visioni23_figure_data.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S8",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 9,
+      "files": [
+        "data/Figure_S8/curves.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S9",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 10,
+      "files": [
+        "data/Figure_S9/data.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S10",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 11,
+      "files": [
+        "data/Figure_S10/data.nc"
+      ],
+      "notes": "Saved numerical figure data; coordinates and field names are retained from the plotted products."
+    },
+    {
+      "figure": "S11",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 12,
+      "files": [
+        "data/Figure_S11/mass_fractions.csv"
+      ],
+      "notes": "Final (365-day) mass fractions for the three schemes. Normalisation uses all nine bins; only the plotted bins N<=64 are supplied. Kernels, model configuration and integration histories are omitted."
+    },
+    {
+      "figure": "S12",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 13,
+      "files": [
+        "data/Figure_S12/burden_curves.csv"
+      ],
+      "notes": "Monthly total-burden curves by physical scenario; internal job identifiers and convergence-audit summaries omitted."
+    },
+    {
+      "figure": "S13",
+      "submitted_pdf": "supplement.pdf",
+      "pdf_page": 14,
+      "files": [
+        "data/Figure_S13/figure_S13_values.csv"
+      ],
+      "notes": "lat (degrees north), p (hPa), eta (heating cost), etac (tropopause-level heating cost); both costs in K per W m-2. The common tropopause overlay is in Figure 13 maps.npz."
+    }
+  ],
+  "table_s1": "data/Table_S1.csv",
+  "files": {
+    "data/Figure_01/curves.csv": {
+      "sha256": "14e3e08af2649ab3550d04e80482ec6f6a3e50c82d3c1e078ba2c2705586f790"
+    },
+    "data/Figure_02/mass_fractions.json": {
+      "sha256": "b357edd941ed6597f9c812f50ca6e4b1b6fde93df3e6f0640518bab33b9f6824"
+    },
+    "data/Figure_03/forcing.csv": {
+      "sha256": "6a8b7b8900121e2c91e91290bc6608aa8f18a63e2110eca2d26558bd9c6e5f27"
+    },
+    "data/Figure_04/bars_perband_forcing_calcite.csv": {
+      "sha256": "1d58a5699161e334cc89822174b4dc374140c42f033239691bd249b60ac933cc"
+    },
+    "data/Figure_04/bars_perband_forcing_silica.csv": {
+      "sha256": "1154880c425e1416925f1a196c3e2b3c78b317d0033e65cb3cd6f7735e16e1f2"
+    },
+    "data/Figure_04/profiles_heating_calcite.csv": {
+      "sha256": "12ed6759228f6b5284857ed298fd27482d027f0b93f40c5a3ba74ba65f6be558"
+    },
+    "data/Figure_04/profiles_heating_silica.csv": {
+      "sha256": "eb6326de434b2089186d5d7e5253d7840eeed2a72d548fec7e6ddf936199f8fe"
+    },
+    "data/Figure_05/burden_ratio.nc": {
+      "sha256": "6259be97a076e1f9cee3857c70766be7cf3dd76c1f9d3225e0230adfc5dc612a",
+      "variables": {
+        "injection_latitude_deg": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "see field definition"
+        },
+        "target_pressure_hPa": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "see field definition"
+        },
+        "pressure_matched_over_lagranto": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "see field definition"
+        }
+      }
+    },
+    "data/Figure_06/data.nc": {
+      "sha256": "09f8ff9d5f3fc55b51194305a0e57d269535888ef20639ad7912407519e08672",
+      "variables": {
+        "lag_mmr": {
+          "dimensions": [
+            "case",
+            "lag_pres",
+            "lag_lat"
+          ],
+          "units": "mg kg-1"
+        },
+        "twod_mmr": {
+          "dimensions": [
+            "case",
+            "twod_pres",
+            "twod_lat"
+          ],
+          "units": "mg kg-1"
+        },
+        "lag_col_cd": {
+          "dimensions": [
+            "case",
+            "lag_lat"
+          ],
+          "units": "kg m-2"
+        },
+        "twod_col_cd": {
+          "dimensions": [
+            "case",
+            "twod_lat"
+          ],
+          "units": "kg m-2"
+        },
+        "case_label": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "see field definition"
+        },
+        "inj_lat": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "degrees"
+        },
+        "inj_pres": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "hPa"
+        },
+        "B_LAG": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "Tg"
+        },
+        "B_2D": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "Tg"
+        },
+        "ratio": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "see field definition"
+        },
+        "tp_pres_2010": {
+          "dimensions": [
+            "tp_lat"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_07/Figure_7_tropopause.csv": {
+      "sha256": "bf47800d7d855ab7407db22cb43f7278df8e001ced249cfd2b13e7f5df754f55"
+    },
+    "data/Figure_07/Figure_7_values.csv": {
+      "sha256": "7552b882b35606693615f32830ed213d560c26e005279e5bfa6e8fcc7f9832fe"
+    },
+    "data/Figure_08/plotted_arrays.npz": {
+      "sha256": "dc05185dd935c4930e9dd5f0e8c65cf056c58bc988b4e77af19297a0d7eba218",
+      "arrays": {
+        "inj_lat": [
+          14
+        ],
+        "inj_pres": [
+          12
+        ],
+        "ratio_lifetime": [
+          12,
+          14
+        ],
+        "ratio_d_eff": [
+          12,
+          14
+        ],
+        "tp_lat": [
+          181
+        ],
+        "tp_pres_clim": [
+          181
+        ]
+      }
+    },
+    "data/Figure_09/ratios.npz": {
+      "sha256": "62a9edf1859e535f37ef20cef341cc4c9fdee66403df3f7eccabfb517bd10fd2",
+      "arrays": {
+        "inj_lat": [
+          14
+        ],
+        "inj_pres": [
+          7
+        ],
+        "tp_lat": [
+          181
+        ],
+        "tp_pres_clim": [
+          181
+        ],
+        "ratio": [
+          3,
+          7,
+          14
+        ],
+        "case": [
+          3
+        ]
+      }
+    },
+    "data/Figure_10/ratios.npz": {
+      "sha256": "e2dd15b050d3ead1daca8c40abbc714a5455170f2982e7571bcb0c59b5bee4b7",
+      "arrays": {
+        "inj_lat": [
+          7
+        ],
+        "inj_pres": [
+          12
+        ],
+        "rate_Tg_year": [
+          2
+        ],
+        "epsilon_ratio": [
+          2,
+          12,
+          7
+        ],
+        "eta_ratio": [
+          2,
+          12,
+          7
+        ],
+        "tp_lat": [
+          181
+        ],
+        "tp_pres_clim": [
+          181
+        ]
+      }
+    },
+    "data/Figure_11/values.csv": {
+      "sha256": "11eab27eb7891facbb374b7656ee394a5815efa7f681eb9da31fd51851e69caf"
+    },
+    "data/Figure_12/paired_SW_LW_maps.npz": {
+      "sha256": "70ee9b6ee288b3a49c6866665751d1a385ff6f0523033dfe418f0b020d99064e",
+      "arrays": {
+        "latitude_magnitude_deg": [
+          7
+        ],
+        "pressure_hPa": [
+          12
+        ],
+        "SW": [
+          2,
+          12,
+          7
+        ],
+        "LW": [
+          2,
+          12,
+          7
+        ],
+        "tp_lat": [
+          91
+        ],
+        "tp_pressure_hemisphere_mean_hPa": [
+          91
+        ]
+      }
+    },
+    "data/Figure_13/maps.npz": {
+      "sha256": "156659ad78ffac9fd58faff31a399c6aa4acea52220d4f88fb7e196a401b2a8c",
+      "arrays": {
+        "inj_lat": [
+          7
+        ],
+        "inj_pres": [
+          12
+        ],
+        "material": [
+          2
+        ],
+        "epsilon": [
+          2,
+          12,
+          7
+        ],
+        "eta_heating": [
+          2,
+          12,
+          7
+        ],
+        "tp_lat": [
+          181
+        ],
+        "tp_pres_clim": [
+          181
+        ]
+      }
+    },
+    "data/Figure_A1/seasonal_maps.nc": {
+      "sha256": "c1834f046419dc542aab8777f84e4a87c344a3e197d2534a791a52d38a9af6d3",
+      "variables": {
+        "ERA5_seasonal_Kyy": {
+          "dimensions": [
+            "season",
+            "ERA5_lat_bound",
+            "ERA5_lev_center"
+          ],
+          "units": "m2 s-1"
+        },
+        "GSFC_seasonal_Kyy": {
+          "dimensions": [
+            "season",
+            "GSFC_lat_bound",
+            "GSFC_lev_center"
+          ],
+          "units": "m2 s-1"
+        },
+        "tropopause_pressure": {
+          "dimensions": [
+            "season",
+            "tp_latitude"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_A2/seasonal_maps.nc": {
+      "sha256": "9c6ba3aa517c9ca0b97d92535d2eefc8bc13e3d8daf989529f5b9af82a75cc43",
+      "variables": {
+        "ERA5_seasonal_Kyp": {
+          "dimensions": [
+            "season",
+            "ERA5_lat_bound",
+            "ERA5_lev_bound"
+          ],
+          "units": "m Pa s-1"
+        },
+        "GSFC_seasonal_Kyp": {
+          "dimensions": [
+            "season",
+            "GSFC_lat_bound",
+            "GSFC_lev_bound"
+          ],
+          "units": "m Pa s-1"
+        },
+        "tropopause_pressure": {
+          "dimensions": [
+            "season",
+            "tp_latitude"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_A3/seasonal_maps.nc": {
+      "sha256": "183617516a9af86e9ad33f7bbbc91e9e1c8e74e0b137aa2915296740e23b1e06",
+      "variables": {
+        "ERA5_seasonal_Kpp": {
+          "dimensions": [
+            "season",
+            "ERA5_lat_center",
+            "ERA5_lev_bound"
+          ],
+          "units": "Pa2 s-1"
+        },
+        "GSFC_seasonal_Kpp": {
+          "dimensions": [
+            "season",
+            "GSFC_lat_center",
+            "GSFC_lev_bound"
+          ],
+          "units": "Pa2 s-1"
+        },
+        "tropopause_pressure": {
+          "dimensions": [
+            "season",
+            "tp_latitude"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_A4/seasonal_streamfunction.nc": {
+      "sha256": "6da3eac1833d3d5af463d4649af9a27bf9f8afe89b20d94b50ee16fae7d657c3",
+      "variables": {
+        "Psi_res_TEM_plotted": {
+          "dimensions": [
+            "season",
+            "pressure",
+            "latitude"
+          ],
+          "units": "m Pa s-1"
+        }
+      }
+    },
+    "data/Figure_B1/burden.csv": {
+      "sha256": "3b7951c6ad530d89b3f3c025ce29de235b71697c76ceff16570ce4cb17b34587"
+    },
+    "data/Figure_B1/forcing.csv": {
+      "sha256": "238b9e1e0c4f651003c695c3d2d9ac94023ee057f3e8163628c269989a0668ec"
+    },
+    "data/Figure_B2/bar_values.csv": {
+      "sha256": "56ed935c3bbdf89c7291c843e10f9fc0c1517725f2075232701bdfd5adb626b5"
+    },
+    "data/Figure_B3/curves.npz": {
+      "sha256": "f56e93f5470c8f5a29df4793587d684e13ec7d75b205620fa4fd6187d78aa3f7",
+      "arrays": {
+        "lambda_sw_um": [
+          200
+        ],
+        "lambda_lw_um": [
+          2500
+        ],
+        "lw_weight_per_um": [
+          2500
+        ],
+        "solar_weight_unnormalized": [
+          200
+        ],
+        "silica_backscatter_per_um": [
+          200
+        ],
+        "silica_absorption_per_um": [
+          2500
+        ],
+        "calcite_backscatter_per_um": [
+          200
+        ],
+        "calcite_absorption_per_um": [
+          2500
+        ],
+        "sulfate_backscatter_per_um": [
+          200
+        ],
+        "sulfate_absorption_per_um": [
+          2500
+        ]
+      }
+    },
+    "data/Figure_B4/aggregate_points.csv": {
+      "sha256": "d09ce19fb1d4012757be18f72972a5e3f762bdf01eebf57b995427632346b603"
+    },
+    "data/Figure_B4/monomer_markers.csv": {
+      "sha256": "57cebd53e6db366c263fe666e97f7f812c074a4e96674e2cda167efd2869624d"
+    },
+    "data/Figure_B4/sphere_curves.csv": {
+      "sha256": "50a935103a6451542ef201c7cb69ad25cbf960d7cf1380311c6f8b9c60741fab"
+    },
+    "data/Figure_S1/data.nc": {
+      "sha256": "daf0bb883cbd908bc0399982a53386ca4025f1de0408e98aa39ed80f4631f3a2",
+      "variables": {
+        "flux": {
+          "dimensions": [
+            "configuration",
+            "season",
+            "lat",
+            "component"
+          ],
+          "units": "see field definition"
+        }
+      }
+    },
+    "data/Figure_S10/data.nc": {
+      "sha256": "d2efcfd534d67c693b07263382af0c5f06ba47f290145adb01e6513cdd8bbcb1",
+      "variables": {
+        "sym_profile": {
+          "dimensions": [
+            "case",
+            "lat"
+          ],
+          "units": "see field definition"
+        },
+        "alt_profile": {
+          "dimensions": [
+            "case",
+            "lat"
+          ],
+          "units": "see field definition"
+        },
+        "eps_sym": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "W m-2 per Tg yr-1"
+        },
+        "eps_alt": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "W m-2 per Tg yr-1"
+        },
+        "f_sym": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "W m-2 per Tg"
+        },
+        "f_alt": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "W m-2 per Tg"
+        },
+        "tau_sym": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "yr"
+        },
+        "tau_alt": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "yr"
+        },
+        "case_label": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "see field definition"
+        },
+        "inj_lat": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "degrees"
+        },
+        "inj_pres": {
+          "dimensions": [
+            "case"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_S11/mass_fractions.csv": {
+      "sha256": "136b3b29cc3d2c3bcf44de56dd6938c594fa81f702a1c0b8cf266dafe0970d1a"
+    },
+    "data/Figure_S12/burden_curves.csv": {
+      "sha256": "0baa042f4307df6882fd5266864ad964cc8b970d2fe5619cad845231cb5db3b9"
+    },
+    "data/Figure_S13/figure_S13_values.csv": {
+      "sha256": "e7543c54bd12c1e67f2e30b80823711b67c5a2e18797d2234501dd4a5f8b1246"
+    },
+    "data/Figure_S2/mass_fractions.csv": {
+      "sha256": "e636cec8d60c5c3ef10670196550bc44476aa8891cee2c06fdca0081210411e6"
+    },
+    "data/Figure_S3/figure_S3.nc": {
+      "sha256": "3a47f651e090492a71771446aff19e2a7c6ae25c315330d632707e86f09adb41",
+      "variables": {
+        "d_eff_coag": {
+          "dimensions": [
+            "inj_pres",
+            "inj_lat"
+          ],
+          "units": "um"
+        }
+      }
+    },
+    "data/Figure_S3/tropopause.nc": {
+      "sha256": "7e95adebc31cdc2c5a5c41e486fd7da34e0a13f853b27610e7d5cf782e7a4647",
+      "variables": {
+        "tp_pres_clim": {
+          "dimensions": [
+            "tp_lat"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_S4/forcing.nc": {
+      "sha256": "4e52b793e5d766a272decac011bfe8abc151aeb5559e7405704f083311030ddd",
+      "variables": {
+        "SW": {
+          "dimensions": [
+            "material",
+            "inj_pres",
+            "inj_lat"
+          ],
+          "units": "see field definition"
+        },
+        "LW": {
+          "dimensions": [
+            "material",
+            "inj_pres",
+            "inj_lat"
+          ],
+          "units": "see field definition"
+        },
+        "net": {
+          "dimensions": [
+            "material",
+            "inj_pres",
+            "inj_lat"
+          ],
+          "units": "see field definition"
+        }
+      }
+    },
+    "data/Figure_S4/tropopause.nc": {
+      "sha256": "7e95adebc31cdc2c5a5c41e486fd7da34e0a13f853b27610e7d5cf782e7a4647",
+      "variables": {
+        "tp_pres_clim": {
+          "dimensions": [
+            "tp_lat"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_S5/heating_cost.nc": {
+      "sha256": "d2cc472550367ef48753de1e1f0dd864460a7d0e89cf5df644bffa4f722dd5f6",
+      "variables": {
+        "heating_cost": {
+          "dimensions": [
+            "material",
+            "inj_pres",
+            "inj_lat"
+          ],
+          "units": "see field definition"
+        }
+      }
+    },
+    "data/Figure_S5/tropopause.nc": {
+      "sha256": "7e95adebc31cdc2c5a5c41e486fd7da34e0a13f853b27610e7d5cf782e7a4647",
+      "variables": {
+        "tp_pres_clim": {
+          "dimensions": [
+            "tp_lat"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Figure_S6/curves.nc": {
+      "sha256": "bc2226ad52ef78be39635e1c02ce3e5ccf71d9064cbc47116265b9391eb7f33f",
+      "variables": {
+        "column_density_mean": {
+          "dimensions": [
+            "case",
+            "latitude"
+          ],
+          "units": "mg m-2"
+        },
+        "column_density_min": {
+          "dimensions": [
+            "case",
+            "latitude"
+          ],
+          "units": "mg m-2"
+        },
+        "column_density_max": {
+          "dimensions": [
+            "case",
+            "latitude"
+          ],
+          "units": "mg m-2"
+        },
+        "burden": {
+          "dimensions": [
+            "case",
+            "time"
+          ],
+          "units": "Tg"
+        }
+      }
+    },
+    "data/Figure_S7/compare_sulfates_visioni23_figure_data.nc": {
+      "sha256": "e7d637321f62305f7316e8780ca6635eb6b6ce5fc4494fa11d660b32bf2e9e53",
+      "variables": {
+        "cd_climlab": {
+          "dimensions": [
+            "inj_lat",
+            "lat_climlab"
+          ],
+          "units": "1e-5 kg m-2"
+        },
+        "cd_climlab_seq": {
+          "dimensions": [
+            "inj_lat",
+            "lat_climlab"
+          ],
+          "units": "1e-5 kg m-2"
+        },
+        "cd_lagranto": {
+          "dimensions": [
+            "inj_lat",
+            "lat_lagranto"
+          ],
+          "units": "1e-5 kg m-2"
+        },
+        "cd_visioni_cesm": {
+          "dimensions": [
+            "inj_lat",
+            "lat_visioni"
+          ],
+          "units": "1e-5 kg m-2"
+        },
+        "cd_visioni_ukesm": {
+          "dimensions": [
+            "inj_lat",
+            "lat_visioni"
+          ],
+          "units": "1e-5 kg m-2"
+        },
+        "lifetime_climlab": {
+          "dimensions": [
+            "inj_lat"
+          ],
+          "units": "months"
+        },
+        "lifetime_climlab_seq": {
+          "dimensions": [
+            "inj_lat"
+          ],
+          "units": "months"
+        },
+        "lifetime_lagranto": {
+          "dimensions": [
+            "inj_lat"
+          ],
+          "units": "months"
+        },
+        "lifetime_visioni_cesm": {
+          "dimensions": [
+            "inj_lat"
+          ],
+          "units": "months"
+        },
+        "lifetime_visioni_ukesm": {
+          "dimensions": [
+            "inj_lat"
+          ],
+          "units": "months"
+        }
+      }
+    },
+    "data/Figure_S8/curves.nc": {
+      "sha256": "bd4cbeb3f0cedccc2b106be25aa3db709f28bac4a82e75e23eb22ecee82ab701",
+      "variables": {
+        "forcing_per_sulfur_rate": {
+          "dimensions": [
+            "injection_latitude",
+            "lat"
+          ],
+          "units": "W m-2 per Mt S yr-1"
+        },
+        "TW_per_degree": {
+          "dimensions": [
+            "injection_latitude",
+            "lat"
+          ],
+          "units": "see field definition"
+        }
+      }
+    },
+    "data/Figure_S9/data.nc": {
+      "sha256": "a8582ebea59fbf1ef69677aa717623e5b63a062304c94988d5a8bd74ccfbac0c",
+      "variables": {
+        "ratio": {
+          "dimensions": [
+            "inj_pres",
+            "inj_lat"
+          ],
+          "units": "see field definition"
+        },
+        "tp_pres_clim": {
+          "dimensions": [
+            "tp_lat"
+          ],
+          "units": "hPa"
+        }
+      }
+    },
+    "data/Table_S1.csv": {
+      "sha256": "a0f0a58e347604b9bb83e2cc50569879e1b5588f393898b047ac239aa7eb030b"
+    }
+  }
+}

@@ -13,11 +13,11 @@ stratospheric aerosol injection: a 2-D modeling exploration of the design
 space"* (Lederer et al., submitted to *Atmospheric Chemistry and Physics*,
 2026).
 
-At present (skeleton state, `v0.x`) it holds only documentation, citation
-metadata, and CI configuration. By `v1.0` (paper acceptance) it will
-additionally host the **paper-specific scripts**: those that drive the
-component-repo simulations and those that post-analyze their output into
-the results discussed in the manuscript.
+This repository contains documentation, citation metadata, digested figure data, and historical
+paper-specific drivers. Component releases and umbrella
+figure packages are versioned separately; consult README.md for their scope.
+Do not treat a dependency-link update as validation of historical drivers
+against a newer manuscript protocol.
 
 The *generic* simulation machinery (radiation, transport, optical tables,
 modified `climlab` schemes) lives in the **component repositories** listed
@@ -28,7 +28,7 @@ scripts call into.
 
 | path | role |
 |---|---|
-| `README.md` | primary entry point — status, paper citation, component list, reproduction-workflow placeholders, contacts. |
+| `README.md` | primary entry point — status, paper citation, component list, figure-data guide, contacts. |
 | `LICENSE` | MIT. |
 | `CITATION.cff` | machine-readable citation metadata; validated in CI on every PR. |
 | `CHANGELOG.md` | release history; *Keep a Changelog* format. |
@@ -43,14 +43,10 @@ scripts call into.
 
 ## Setup / build / test
 
-In skeleton state, no setup is required. The only automated check is
-`cffconvert --validate` against `CITATION.cff`, which runs on every push and
-PR to `main` that touches the citation file.
-
-Once the paper-specific scripts are committed, this section will document
-the Python environment (version pin, dependencies, install command), how
-the scripts are invoked, and any data-fetching steps required from the
-planned public input database and Zenodo deposit.
+Citation metadata is checked with `cffconvert --validate`. Installation
+instructions must be smoke-tested against the public version pins in a clean
+environment. Figure updates require an explicitly approved source package;
+do not infer it from the newest file timestamp or copy private analysis logs.
 
 ## How to contribute
 
@@ -79,10 +75,9 @@ planned public input database and Zenodo deposit.
   simulations, and those that post-analyze their outputs into the results
   discussed in the manuscript.
 - **Does not belong here**: the *generic* simulation machinery (lives in the
-  component repositories), the *raw* or *pre-computed* simulation outputs
-  (will live in the planned Zenodo deposit), and the *reference-atmospheric-
-  state input data* (will live in the planned CDS / ERA5-derived public
-  input database). See README's *Data availability* section.
+  component repositories), raw simulation archives and the reference-atmospheric-state
+  inputs (released separately through Zenodo). Compact, reviewed figure data
+  belong under `figures/data/`. See README's *Data availability* section.
 - Once `v1.0` is tagged at paper acceptance, the contents are
   reproducibility-frozen: further changes must be either an erratum (with a
   `CHANGELOG.md` entry under a new patch tag) or a metadata-only update

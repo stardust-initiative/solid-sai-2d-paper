@@ -86,3 +86,6 @@ desktop.ini
 tmp/
 scratch/
 aux-files/
+
+# Reviewed digested figure data; no raw archives or rendered artwork.
+!figures/data/**

@@ -15,6 +15,18 @@ adheres to [Semantic Versioning](https://semver.org/), interpreted as:
 
 ## [Unreleased]
 
+### Added
+
+- Digested data for 34 submitted-revision-3 figures and Table S1, with
+  figure/PDF mapping, field definitions and checksums.
+- Explicit provenance for B2 image-digitised values and B3 Mie-derived curves.
+
+### Changed
+
+- Update public component links and input dataset v0.3.0 DOI.
+- Align figure-data numbering with the submitted revision; earlier materials
+  remain in Git history. Historical model drivers retain their original paths.
+
 ## [v0.1] — 2026-05-13
 
 Initial submission-state skeleton accompanying the manuscript *"Solid-particle
